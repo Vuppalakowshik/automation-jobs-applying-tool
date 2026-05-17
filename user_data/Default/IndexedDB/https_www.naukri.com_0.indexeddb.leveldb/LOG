@@ -1,0 +1,6 @@
+2026/05/18-00:11:21.433 3514 Reusing MANIFEST G:\naukri-auto-bot\user_data\Default\IndexedDB\https_www.naukri.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/05/18-00:11:21.434 3514 Recovering log #3
+2026/05/18-00:11:21.452 3514 Reusing old log G:\naukri-auto-bot\user_data\Default\IndexedDB\https_www.naukri.com_0.indexeddb.leveldb/000003.log 
+2026/05/18-00:11:35.859 3e78 Level-0 table #5: started
+2026/05/18-00:11:35.962 3e78 Level-0 table #5: 1404809 bytes OK
+2026/05/18-00:11:35.998 3e78 Delete type=0 #3

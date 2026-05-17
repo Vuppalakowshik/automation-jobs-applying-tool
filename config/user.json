@@ -1,0 +1,21 @@
+{
+  "keywords": [
+    "sap abap developer",
+    "sap abap consultant"
+  ],
+
+  "experienceMin": 1,
+  "experienceMax": 4,
+
+  "preferredModes": [
+    "remote",
+    "hybrid",
+    "work from home"
+  ],
+
+  "name": "Kowshik",
+  "email": "yourmail@gmail.com",
+  "phone": "9876543210",
+
+  "resumePath": "./resumes/resume.pdf"
+}
