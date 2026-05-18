@@ -1,3 +1,6 @@
-2026/05/18-14:35:33.987 1408 Reusing MANIFEST G:\naukri-auto-bot\user_data\Default\Local Storage\leveldb/MANIFEST-000001
-2026/05/18-14:35:34.056 1408 Recovering log #12
-2026/05/18-14:35:34.351 1408 Reusing old log G:\naukri-auto-bot\user_data\Default\Local Storage\leveldb/000012.log 
+2026/05/18-15:27:52.220 ad0 Reusing MANIFEST G:\naukri-auto-bot\user_data\Default\Local Storage\leveldb/MANIFEST-000001
+2026/05/18-15:27:52.253 ad0 Recovering log #12
+2026/05/18-15:27:52.391 ad0 Reusing old log G:\naukri-auto-bot\user_data\Default\Local Storage\leveldb/000012.log 
+2026/05/18-15:28:53.294 19a4 Level-0 table #16: started
+2026/05/18-15:28:53.369 19a4 Level-0 table #16: 18536 bytes OK
+2026/05/18-15:28:53.401 19a4 Delete type=0 #12

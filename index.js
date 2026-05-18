@@ -57,8 +57,6 @@ const puppeteer = require("puppeteer");
 
     const currentUrl = page.url();
 
-    console.log("Current URL:", currentUrl);
-
     if(
       currentUrl.includes("login") ||
       currentUrl.includes("nlogin")
@@ -68,139 +66,159 @@ const puppeteer = require("puppeteer");
         "Please login manually first"
       );
 
-    } else {
+      return;
+    }
+
+    console.log("Already logged in");
+
+    // =========================
+    // OPEN HOMEPAGE
+    // =========================
+
+    await page.goto(
+      "https://www.naukri.com/",
+      {
+        waitUntil: "networkidle2"
+      }
+    );
+
+    // WAIT
+    await new Promise(resolve =>
+      setTimeout(resolve, 3000)
+    );
+
+    // =========================
+    // ENTER KEYWORD
+    // =========================
+
+    await page.waitForSelector(
+      'input[placeholder*="keyword"]'
+    );
+
+    await page.click(
+      'input[placeholder*="keyword"]'
+    );
+
+    await page.keyboard.type(
+      "SAP ABAP Developer",
+      { delay: 100 }
+    );
+
+    console.log("Keyword entered");
+
+    // =========================
+    // EXPERIENCE
+    // =========================
+
+    await page.click(
+      'input[placeholder*="experience"]'
+    );
+
+    await new Promise(resolve =>
+      setTimeout(resolve, 2000)
+    );
+
+    const expOptions = await page.$$(
+      ".dropdownPrimary li"
+    );
+
+    if(expOptions[4]) {
+
+      await expOptions[4].click();
+
+      console.log("Experience selected");
+
+    }
+
+    // =========================
+    // LOCATION
+    // =========================
+
+    await page.click(
+      'input[placeholder*="location"]'
+    );
+
+    await page.keyboard.type(
+      "Bengaluru",
+      { delay: 100 }
+    );
+
+    await new Promise(resolve =>
+      setTimeout(resolve, 2000)
+    );
+
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+
+    console.log("Location selected");
+
+    // =========================
+    // SEARCH BUTTON
+    // =========================
+
+    await new Promise(resolve =>
+      setTimeout(resolve, 3000)
+    );
+
+    await page.evaluate(() => {
+
+      const buttons =
+        Array.from(
+          document.querySelectorAll("button")
+        );
+
+      const searchBtn = buttons.find(btn =>
+        btn.innerText
+          .toLowerCase()
+          .includes("search")
+      );
+
+      if(searchBtn) {
+        searchBtn.click();
+      }
+
+    });
+
+    console.log("Search clicked");
+
+    // =========================
+    // WAIT SEARCH RESULTS
+    // =========================
+
+    await new Promise(resolve =>
+      setTimeout(resolve, 12000)
+    );
+
+    console.log("Jobs loaded");
+
+    // =========================
+    // PAGINATION VARIABLES
+    // =========================
+
+    const processedJobs = new Set();
+
+    let applyCount = 0;
+
+    const MAX_APPLIES = 50;
+
+    let currentPage = 1;
+
+    const MAX_PAGES = 5;
+
+    // =========================
+    // PAGINATION LOOP
+    // =========================
+
+    while(currentPage <= MAX_PAGES) {
 
       console.log(
-        "Already logged in"
+        `\n========== PAGE ${currentPage} ==========`
       );
-
-      // =========================
-      // OPEN HOMEPAGE
-      // =========================
-
-      await page.goto(
-        "https://www.naukri.com/",
-        {
-          waitUntil: "networkidle2"
-        }
-      );
-
-      console.log("Homepage opened");
 
       // WAIT
       await new Promise(resolve =>
-        setTimeout(resolve, 3000)
+        setTimeout(resolve, 5000)
       );
-
-      // =========================
-      // ENTER KEYWORD
-      // =========================
-
-      await page.waitForSelector(
-        'input[placeholder*="keyword"]'
-      );
-
-      await page.click(
-        'input[placeholder*="keyword"]'
-      );
-
-      await page.keyboard.type(
-        "SAP ABAP Developer",
-        { delay: 100 }
-      );
-
-      console.log("Keyword entered");
-
-      // =========================
-      // EXPERIENCE
-      // =========================
-
-      await page.click(
-        'input[placeholder*="experience"]'
-      );
-
-      await new Promise(resolve =>
-        setTimeout(resolve, 2000)
-      );
-
-      const expOptions = await page.$$(
-        ".dropdownPrimary li"
-      );
-
-      if(expOptions[4]) {
-
-        await expOptions[4].click();
-
-        console.log("Experience selected");
-
-      }
-
-      // =========================
-      // LOCATION
-      // =========================
-
-      await page.click(
-        'input[placeholder*="location"]'
-      );
-
-      await page.keyboard.type(
-        "Bengaluru",
-        { delay: 100 }
-      );
-
-      await new Promise(resolve =>
-        setTimeout(resolve, 2000)
-      );
-
-      await page.keyboard.press("ArrowDown");
-      await page.keyboard.press("Enter");
-
-      console.log("Location selected");
-
-      // =========================
-      // SEARCH BUTTON
-      // =========================
-
-      await new Promise(resolve =>
-        setTimeout(resolve, 3000)
-      );
-
-      await page.keyboard.press("Tab");
-
-      await new Promise(resolve =>
-        setTimeout(resolve, 1000)
-      );
-
-      await page.evaluate(() => {
-
-        const buttons =
-          Array.from(
-            document.querySelectorAll("button")
-          );
-
-        const searchBtn = buttons.find(btn =>
-          btn.innerText
-            .toLowerCase()
-            .includes("search")
-        );
-
-        if(searchBtn) {
-          searchBtn.click();
-        }
-
-      });
-
-      console.log("Search button clicked");
-
-      // =========================
-      // WAIT SEARCH RESULTS
-      // =========================
-
-      await new Promise(resolve =>
-        setTimeout(resolve, 12000)
-      );
-
-      console.log("Jobs loaded");
 
       // =========================
       // EXTRACT JOBS
@@ -251,8 +269,9 @@ const puppeteer = require("puppeteer");
 
       });
 
-      console.log("Extracted Jobs:");
-      console.log(jobs);
+      console.log(
+        `Jobs found: ${jobs.length}`
+      );
 
       // =========================
       // FILTER JOBS
@@ -285,22 +304,30 @@ const puppeteer = require("puppeteer");
       });
 
       console.log(
-        `Matching jobs found: ${filteredJobs.length}`
+        `Matching jobs: ${filteredJobs.length}`
       );
 
       // =========================
       // APPLY LOOP
       // =========================
 
-      const processedJobs = new Set();
-
       for(const job of filteredJobs) {
 
-        // SKIP DUPLICATES
+        // APPLY LIMIT
+        if(applyCount >= MAX_APPLIES) {
+
+          console.log(
+            `Target reached: ${MAX_APPLIES}`
+          );
+
+          return;
+        }
+
+        // DUPLICATE CHECK
         if(processedJobs.has(job.link)) {
 
           console.log(
-            "Duplicate job skipped"
+            "Duplicate skipped"
           );
 
           continue;
@@ -310,7 +337,6 @@ const puppeteer = require("puppeteer");
 
         console.log("\n====================");
         console.log("Opening:", job.title);
-        console.log("Company:", job.company);
 
         // =========================
         // OPEN JOB PAGE
@@ -327,10 +353,7 @@ const puppeteer = require("puppeteer");
           setTimeout(resolve, 6000)
         );
 
-        // =========================
-        // SCROLL PAGE
-        // =========================
-
+        // SCROLL
         await page.evaluate(() => {
 
           window.scrollTo(
@@ -345,7 +368,7 @@ const puppeteer = require("puppeteer");
         );
 
         // =========================
-        // CHECK ALREADY APPLIED
+        // ALREADY APPLIED CHECK
         // =========================
 
         const alreadyApplied =
@@ -373,7 +396,7 @@ const puppeteer = require("puppeteer");
         if(alreadyApplied) {
 
           console.log(
-            "Already applied. Skipping..."
+            "Already applied"
           );
 
           continue;
@@ -415,10 +438,6 @@ const puppeteer = require("puppeteer");
 
         }
 
-        // =========================
-        // APPLY RESULT
-        // =========================
-
         if(!applyFound) {
 
           console.log(
@@ -428,13 +447,13 @@ const puppeteer = require("puppeteer");
           continue;
         }
 
-        // WAIT AFTER APPLY
+        // WAIT
         await new Promise(resolve =>
           setTimeout(resolve, 5000)
         );
 
         // =========================
-        // FINAL APPLY POPUP
+        // FINAL APPLY
         // =========================
 
         const finalButtons =
@@ -464,12 +483,18 @@ const puppeteer = require("puppeteer");
 
             await button.click();
 
+            applyCount++;
+
+            console.log(
+              `Applications Count: ${applyCount}`
+            );
+
             break;
           }
 
         }
 
-        // WAIT AFTER FINAL APPLY
+        // WAIT
         await new Promise(resolve =>
           setTimeout(resolve, 5000)
         );
@@ -480,11 +505,71 @@ const puppeteer = require("puppeteer");
           fullPage: true
         });
 
+        // =========================
+        // BACK TO SEARCH PAGE
+        // =========================
+
+        await page.goBack({
+          waitUntil: "networkidle2"
+        });
+
+        await new Promise(resolve =>
+          setTimeout(resolve, 5000)
+        );
+
       }
 
-      console.log("Automation completed");
+      // =========================
+      // NEXT PAGE
+      // =========================
+
+      const nextButtons =
+        await page.$$("a");
+
+      let nextClicked = false;
+
+      for(const btn of nextButtons) {
+
+        const text =
+          await page.evaluate(
+            el => el.innerText.toLowerCase(),
+            btn
+          );
+
+        if(text.includes("next")) {
+
+          console.log(
+            `Opening Page ${currentPage + 1}`
+          );
+
+          await btn.click();
+
+          nextClicked = true;
+
+          break;
+        }
+
+      }
+
+      if(!nextClicked) {
+
+        console.log(
+          "No more pages"
+        );
+
+        break;
+      }
+
+      currentPage++;
+
+      // WAIT
+      await new Promise(resolve =>
+        setTimeout(resolve, 10000)
+      );
 
     }
+
+    console.log("Automation completed");
 
     // KEEP OPEN
     await new Promise(() => {});

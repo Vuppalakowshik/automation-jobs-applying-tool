@@ -1,3 +1,12 @@
-2026/05/18-11:41:51.566 10b8 Reusing MANIFEST G:\naukri-auto-bot\user_data\Default\IndexedDB\https_www.naukri.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/05/18-11:41:51.567 10b8 Recovering log #7
-2026/05/18-11:41:51.574 10b8 Reusing old log G:\naukri-auto-bot\user_data\Default\IndexedDB\https_www.naukri.com_0.indexeddb.leveldb/000007.log 
+2026/05/18-14:35:36.192 f38 Reusing MANIFEST G:\naukri-auto-bot\user_data\Default\IndexedDB\https_www.naukri.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/05/18-14:35:36.193 f38 Recovering log #7
+2026/05/18-14:35:36.610 f38 Reusing old log G:\naukri-auto-bot\user_data\Default\IndexedDB\https_www.naukri.com_0.indexeddb.leveldb/000007.log 
+2026/05/18-14:36:09.813 f38 Level-0 table #12: started
+2026/05/18-14:36:09.953 f38 Level-0 table #12: 1822396 bytes OK
+2026/05/18-14:36:10.014 f38 Delete type=0 #7
+2026/05/18-14:38:26.172 f38 Compacting 1@1 + 1@2 files
+2026/05/18-14:38:26.320 f38 Generated table #13@1: 146 keys, 97115 bytes
+2026/05/18-14:38:26.321 f38 Compacted 1@1 + 1@2 files => 97115 bytes
+2026/05/18-14:38:26.356 f38 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/05/18-14:38:26.358 f38 Delete type=2 #9
+2026/05/18-14:38:26.358 f38 Delete type=2 #12
